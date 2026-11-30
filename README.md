@@ -1,6 +1,6 @@
 # Claude Beacon
 
-A lightweight macOS menu bar app that shows **Claude Code's live status** at a glance — animated spark while thinking, a label for the active tool, a yellow dot when awaiting your permission, and a live elapsed-time timer. No window, no dock icon, no dashboards. Just a tiny, always-visible indicator next to your battery and clock.
+A lightweight macOS menu bar app that shows **Claude Code's live status** at a glance: an animated spark while thinking, a label for the active tool, a yellow dot when awaiting your permission, and a live elapsed-time timer. No window, no dock icon, no dashboards. Just a tiny, always-visible indicator next to your battery and clock.
 
 > Built so you can tab away during a long run and still know at a glance whether Claude is working, waiting on you, or done.
 
@@ -8,7 +8,9 @@ A lightweight macOS menu bar app that shows **Claude Code's live status** at a g
 
 <a href="https://github.com/Gikunjuu/claude-beacon/releases/latest/download/ClaudeBeacon.dmg"><img src="assets/download.png" alt="Download ClaudeBeacon.dmg for macOS" width="260"></a>
 
-Signed and notarized — opens normally, no Gatekeeper warning. See [Install](#install) for details.
+The current release is ad-hoc signed, so on first open right-click the app and choose **Open**. See [Install](#install) for details.
+
+The story behind it: **[gikunju.design/claude-beacon](https://gikunju.design/claude-beacon)**
 
 ---
 
@@ -18,14 +20,14 @@ Signed and notarized — opens normally, no Gatekeeper warning. See [Install](#i
 |---|---|
 | **Thinking / working** | Animated Claude spark + live `1m 23s` timer |
 | **Running a tool** | Short label: `Editing`, `Reading`, `Running command`, `Using tool`, … |
-| **Awaiting permission** | Paused yellow dot + macOS notification (CLI only — see [note below](#permission-detection-is-cli-only)) |
+| **Awaiting permission** | Paused yellow dot + macOS notification (CLI only, see [note below](#permission-detection-is-cli-only)) |
 | **Recently done** | Green checkmark for 10 minutes after a turn finishes |
 | **Idle** | Static Claude logo |
 
-Two animation styles (pick in the menu):
-- **Claude** — the web "morph" spark
-- **Claude Code** — the terminal glyph spinner
-- **Crab Walking** — because why not
+Three animation styles (pick in the menu):
+- **Claude**: the web "morph" spark
+- **Claude Code**: the terminal glyph spinner
+- **Crab Walking**: because why not
 
 Two color modes: **Orange** (Anthropic's `#d97757`) or **System** (adaptive black/white, matches your other menu bar icons). The elapsed timer can be toggled off. All preferences are persisted.
 
@@ -38,19 +40,19 @@ Claude Beacon fires macOS notifications so you can step away during long runs an
 | **Claude finished** | Any CLI turn that runs 5+ minutes | CLI only |
 | **Approval needed** | The moment a permission prompt appears | CLI only |
 
-Both have an action button — "Open" or "Review" — that brings the terminal to front. Toggle either off under **Settings → Notifications** in the menu.
+Both have an action button, "Open" or "Review", that brings the terminal to front. Toggle either off under **Settings → Notifications** in the menu.
 
 ---
 
 ## Where it works
 
-Driven entirely by Claude Code hooks — so it tracks **Claude Code** activity only:
+Driven entirely by Claude Code hooks, so it tracks **Claude Code** activity only:
 
 | Surface | Tracked? |
 |---|---|
 | Claude Code CLI (`claude` in terminal) | ✅ |
-| Claude Code Desktop — **Code** tab | ✅ |
-| Claude Desktop — **Chat** tab | ❌ |
+| Claude Code Desktop, **Code** tab | ✅ |
+| Claude Desktop, **Chat** tab | ❌ |
 | **Cowork** | ❌ |
 | IDE extensions (VS Code / JetBrains) | ❌ |
 
@@ -58,7 +60,7 @@ Chat and Cowork don't fire Claude Code's hook events, so the status bar stays id
 
 ### Permission detection is CLI-only
 
-The yellow dot and permission notification fire from Claude Code's permission hook, which only runs in the **CLI**. The Desktop app handles its permission prompts in-app and doesn't emit that hook — the icon stays on the current tool label while the prompt is open. Everything else (thinking, tools, lifecycle, completion sound) works identically in both CLI and Desktop.
+The yellow dot and permission notification fire from Claude Code's permission hook, which only runs in the **CLI**. The Desktop app handles its permission prompts in-app and doesn't emit that hook. The icon stays on the current tool label while the prompt is open. Everything else (thinking, tools, lifecycle, completion sound) works identically in both CLI and Desktop.
 
 If you run in **auto / bypass mode**, permission prompts never fire anyway, so this distinction is moot.
 
@@ -74,16 +76,16 @@ If you run in **auto / bypass mode**, permission prompts never fire anyway, so t
 
 ## Install
 
-### Option A — DMG (recommended)
+### Option A: DMG (recommended)
 
 1. Download the latest **`ClaudeBeacon.dmg`** from [Releases](../../releases).
 2. Open it and drag **Claude Beacon** into your Applications folder.
-3. Launch it once — on first launch it automatically wires up the Claude Code hooks.
+3. Launch it once. On first launch it automatically wires up the Claude Code hooks.
 4. Start a new Claude Code session and watch the spark appear.
 
 > **Already have Claude Code open?** Restart it (or open a new session) once after installing. A running session loads its hooks at startup, so it won't pick up newly installed ones until you start fresh. After that first restart it's fully automatic.
 
-> **Current release is ad-hoc signed, not notarized.** macOS will show an "unidentified developer" warning on first open — right-click **Claude Beacon.app** (after dragging it to Applications) and choose **Open**, then confirm. This is temporary until Developer ID signing is set up for future releases.
+> **Current release is ad-hoc signed, not notarized.** macOS will show an "unidentified developer" warning on first open. Right-click **Claude Beacon.app** (after dragging it to Applications) and choose **Open**, then confirm. This is temporary until Developer ID signing is set up for future releases.
 
 If the first-launch setup doesn't take, run it manually:
 ```bash
@@ -93,11 +95,11 @@ node "/Applications/ClaudeBeacon.app/Contents/Resources/install.js"
 ### Updating to a new version
 
 1. Download the latest DMG from [Releases](../../releases).
-2. Open it and drag **Claude Beacon** into Applications — choose **Replace** when prompted. No need to uninstall first.
+2. Open it and drag **Claude Beacon** into Applications and choose **Replace** when prompted. No need to uninstall first.
 3. Launch it once. On a version change it automatically refreshes its hooks and cleans up anything an older version left behind.
 4. Restart Claude Code (or open a new session) to pick up the refreshed hooks.
 
-### Option B — Claude Code plugin
+### Option B: Claude Code plugin
 
 Installs the hooks from inside Claude Code, without touching your Applications folder manually:
 
@@ -130,7 +132,7 @@ The installer merges its hooks into `~/.claude/settings.json` without touching y
 node "/Applications/ClaudeBeacon.app/Contents/Resources/uninstall.js"
 ```
 
-This removes only the status bar's hooks — your other hooks are untouched. Then drag the app to the Trash.
+This removes only the status bar's hooks. Your other hooks are untouched. Then drag the app to the Trash.
 
 ---
 
@@ -160,4 +162,4 @@ This is an unofficial, open-source project. **It is not affiliated with, endorse
 
 ## License
 
-MIT © Collins Gikunju
+MIT © [Collins Gikunju](https://gikunju.design)
